@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TGM Alliance | Global Account Opening Portal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              950: '#0A0E17',
+              900: '#0F1623',
+              800: '#131926',
+              700: '#1E293B',
+            },
+            accent: {
+              cyan: '#0EA5E9',
+              emerald: '#10B981',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #0A0E17;
+      color: #F8FAFC;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Subtle radial background glows */
+    .bg-glow-top {
+      background: radial-gradient(circle at 50% -10%, rgba(14, 165, 233, 0.16) 0%, rgba(16, 185, 129, 0.06) 35%, rgba(10, 14, 23, 0) 70%);
+    }
+
+    .glass-card {
+      background: rgba(19, 25, 38, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid #1E293B;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(14, 165, 233, 0.45);
+      box-shadow: 0 12px 32px -8px rgba(14, 165, 233, 0.18);
+    }
+
+    .glass-header {
+      background: rgba(10, 14, 23, 0.82);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(30, 41, 59, 0.8);
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0A0E17;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1E293B;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #334155;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col relative selection:bg-sky-500/30 selection:text-sky-200">
+  <!-- Background Glow -->
+  <div class="fixed inset-0 bg-glow-top pointer-events-none z-0"></div>
+
+  <!-- Header -->
+  <header class="glass-header sticky top-0 z-40 w-full">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+      <!-- Main Logo (Double-Click for Admin) -->
+      <div
+        id="mainLogo"
+        class="flex items-center gap-3 cursor-pointer select-none group"
+      >
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500 to-emerald-500 p-[1px] shadow-lg shadow-sky-500/20 group-hover:shadow-sky-500/40 transition-shadow">
+          <div class="w-full h-full bg-[#0A0E17] rounded-[11px] flex items-center justify-center">
+            <svg class="w-5 h-5 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2L2 7l10 5 10-5-10-5z" />
+              <path d="M2 17l10 5 10-5" />
+              <path d="M2 12l10 5 10-5" />
+            </svg>
+          </div>
+        </div>
+        <div>
+          <span class="text-lg sm:text-xl font-bold tracking-tight text-white">TGM <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 to-emerald-400">Alliance</span></span>
+          <span class="hidden sm:block text-[11px] text-slate-400 tracking-wider uppercase" data-i18n="brandSubtitle">Global Trading Portal</span>
+      <!-- Right Controls: 8-Language Switcher -->
+      <div class="flex items-center gap-3">
+        <div class="relative">
+          <select
+            id="langSelector"
+            aria-label="Language Selector"
+            class="appearance-none bg-[#131926] border border-[#1E293B] hover:border-sky-500/50 text-slate-200 text-xs sm:text-sm font-medium rounded-xl pl-3.5 pr-9 py-2 sm:py-2.5 focus:outline-none focus:ring-2 focus:ring-sky-500/40 transition-colors cursor-pointer"
+          >
+            <option value="zh-CN">简体中文</option>
+            <option value="zh-TW">繁體中文</option>
+            <option value="en">English</option>
+            <option value="ja">日本語</option>
+            <option value="ko">한국어</option>
+            <option value="id">Bahasa Indonesia</option>
+            <option value="th">ภาษาไทย</option>
+            <option value="vi">Tiếng Việt</option>
+          </select>
+          <svg class="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+          </svg>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
+    <!-- Hero Section -->
+    <section class="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-500/10 border border-sky-500/20 text-sky-400 text-xs sm:text-sm font-medium mb-6">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span data-i18n="heroBadge">Official Partner & VIP Rebate Channels</span>
+      </div>
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white mb-5 leading-tight">
+        <span data-i18n="heroTitle">Global Top-Tier Brokers &</span>
+        <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 to-emerald-400" data-i18n="heroTitleHighlight">Exchanges</span>
+      </h1>
+      <p class="text-slate-400 text-sm sm:text-lg leading-relaxed mb-8" data-i18n="heroSubtitle">
+        Open your trading account through our verified institutional links to enjoy ultra-low spreads, exclusive fee rebates, and priority support.
+      </p>
+
+      <!-- Trust Indicators -->
+      <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-8 text-xs sm:text-sm text-slate-300">
+        <div class="flex items-center gap-2">
+          <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+          </svg>
+          <span data-i18n="trust1">Regulated & Verified</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <svg class="w-4 h-4 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+          <span data-i18n="trust2">Instant Rebates</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span data-i18n="trust3">Zero Extra Fees</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Category Filter Tabs -->
+    <section class="flex flex-col sm:flex-row items-center justify-between gap-4 mb-8">
+      <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight" data-i18n="sectionTitle">
+        Regulated Brokers
+      </h2>
+      <div class="inline-flex p-1.5 rounded-2xl bg-[#131926] border border-[#1E293B] gap-1 sm:gap-2">
+        <button
+          data-filter="all"
+          class="filter-tab px-4 sm:px-6 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-gradient-to-r from-sky-500 to-emerald-500 text-white shadow-md"
+          data-i18n="tabAll"
+        >
+          All Platforms
+        </button>
+        <button
+          data-filter="forex"
+          class="filter-tab px-4 sm:px-6 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-400 hover:text-white"
+          data-i18n="tabForex"
+        >
+          Forex / CFD
+        </button>
+        <button
+          data-filter="crypto"
+          class="filter-tab px-4 sm:px-6 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-400 hover:text-white"
+          data-i18n="tabCrypto"
+        >
+          Crypto Exchanges
+        </button>
+      </div>
+    </section>
+
+    <!-- Broker / Exchange Cards Grid -->
+    <section id="cardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Cards injected dynamically by JS -->
+    </section>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="hidden text-center py-16">
+      <p class="text-slate-400 text-base" data-i18n="noPlatforms">No platforms found in this category.</p>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="relative z-10 border-t border-[#1E293B] bg-[#0A0E17]/90 py-8 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-500">
+      <p>© 2026 TGM Alliance. <span data-i18n="footerRights">All rights reserved.</span> <span class="text-slate-400 font-medium">Powered by Pipsora</span></p>
+      <p class="text-center sm:text-right" data-i18n="footerRisk">Trading involves significant risk. Please trade responsibly.</p>
+    </div>
+  </footer>
+
+  <!-- Admin Password Modal -->
+  <div id="passwordModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="bg-[#0F1623] border border-[#1E293B] rounded-2xl w-full max-w-sm p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-base font-bold text-white" data-i18n="pwdTitle">Admin Verification</h3>
+        <button id="closePwdBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <form id="passwordForm" class="space-y-4">
+        <div>
+          <input
+            type="password"
+            id="adminPwdInput"
+            required
+            placeholder="Enter admin password"
+            data-i18n-placeholder="pwdPlaceholder"
+            class="w-full bg-[#0A0E17] border border-[#1E293B] rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-sky-500"
+          />
+          <p id="pwdError" class="hidden text-xs text-rose-400 mt-1.5" data-i18n="pwdError">Incorrect password. Please try again.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="submit" class="flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r from-sky-500 to-emerald-500 hover:opacity-90 text-white font-semibold text-sm transition-all shadow-lg shadow-sky-500/20" data-i18n="pwdSubmit">
+            Unlock
+          </button>
+          <button type="button" id="cancelPwdBtn" class="py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold text-sm transition-colors" data-i18n="btnCancel">
+            Cancel
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin Management Modal -->
+  <div id="adminModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="bg-[#0F1623] border border-[#1E293B] rounded-2xl w-full max-w-4xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <!-- Modal Header -->
+      <div class="px-6 py-4 border-b border-[#1E293B] flex items-center justify-between bg-[#131926]">
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 rounded-lg bg-sky-500/20 text-sky-400 flex items-center justify-center">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </div>
+          <h2 class="text-lg font-bold text-white" data-i18n="adminTitle">Admin Link Manager</h2>
+        </div>
+        <button id="closeAdminBtn" class="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-6 overflow-y-auto grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Left: Add/Edit Form -->
+        <div class="lg:col-span-5 bg-[#131926] border border-[#1E293B] rounded-xl p-5">
+          <h3 id="formHeading" class="text-base font-semibold text-white mb-4" data-i18n="adminAddTitle">Add New Platform</h3>
+          <form id="brokerForm" class="space-y-4">
+            <input type="hidden" id="editId" value="" />
+
+            <!-- Name -->
+            <div>
+              <label class="block text-xs font-medium text-slate-400 mb-1.5" data-i18n="labelName">Platform Name</label>
+              <input type="text" id="inputName" required placeholder="e.g. Binance" class="w-full bg-[#0A0E17] border border-[#1E293B] rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-sky-500" />
+            </div>
+
+            <!-- Category -->
+            <div>
+              <label class="block text-xs font-medium text-slate-400 mb-1.5" data-i18n="labelCategory">Category</label>
+              <select id="inputCategory" class="w-full bg-[#0A0E17] border border-[#1E293B] rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-sky-500">
+                <option value="crypto" data-i18n="tabCrypto">Crypto Exchanges</option>
+                <option value="forex" data-i18n="tabForex">Forex / CFD</option>
+              </select>
+            </div>
+
+            <!-- Highlight Tag -->
+            <div>
+              <label class="block text-xs font-medium text-slate-400 mb-1.5" data-i18n="labelTag">Highlight / Rebate Tag</label>
+              <input type="text" id="inputTag" required placeholder="e.g. 40% Fee Rebate" class="w-full bg-[#0A0E17] border border-[#1E293B] rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-sky-500" />
+            </div>
+
+            <!-- Account Opening URL -->
+            <div>
+              <label class="block text-xs font-medium text-slate-400 mb-1.5" data-i18n="labelUrl">Account Opening Link (URL)</label>
+              <input type="url" id="inputUrl" required placeholder="https://..." class="w-full bg-[#0A0E17] border border-[#1E293B] rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-sky-500" />
+            </div>
+
+            <!-- Description -->
+            <div>
+              <label class="block text-xs font-medium text-slate-400 mb-1.5" data-i18n="labelDesc">Short Description</label>
+              <textarea id="inputDesc" rows="2" required placeholder="Brief description..." class="w-full bg-[#0A0E17] border border-[#1E293B] rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-sky-500 resize-none"></textarea>
+            </div>
+
+            <!-- Logo Upload / URL -->
+            <div>
+              <label class="block text-xs font-medium text-slate-400 mb-1.5" data-i18n="labelLogo">Logo Image (Upload or URL)</label>
+              <div class="flex items-center gap-3 mb-2">
+                <div id="logoPreviewBox" class="w-12 h-12 rounded-xl bg-[#0A0E17] border border-[#1E293B] flex items-center justify-center overflow-hidden shrink-0">
+                  <span class="text-xs text-slate-500">Logo</span>
+                </div>
+                <label class="flex-1 cursor-pointer bg-[#0A0E17] hover:bg-slate-800/70 border border-dashed border-[#1E293B] hover:border-sky-500/50 rounded-xl px-3 py-2.5 text-center transition-colors">
+                  <span class="text-xs font-medium text-sky-400" data-i18n="btnUploadLogo">Upload Image File</span>
+                  <input type="file" id="inputLogoFile" accept="image/*" class="hidden" />
+                </label>
+              </div>
+              <input type="url" id="inputLogoUrl" placeholder="Or paste image URL (https://...)" class="w-full bg-[#0A0E17] border border-[#1E293B] rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-sky-500" />
+            </div>
+
+            <div class="flex items-center gap-2 pt-2">
+              <button type="submit" class="flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r from-sky-500 to-emerald-500 hover:opacity-90 text-white font-semibold text-sm transition-all shadow-lg shadow-sky-500/20" data-i18n="btnSave">
+                Save Platform
+              </button>
+              <button type="button" id="cancelEditBtn" class="hidden py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold text-sm transition-colors" data-i18n="btnCancel">
+                Cancel
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Right: Configured Platforms List & JSON Export -->
+        <div class="lg:col-span-7 flex flex-col">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-base font-semibold text-white" data-i18n="adminListTitle">Configured Platforms</h3>
+            <button type="button" id="resetDefaultBtn" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium transition-colors" data-i18n="btnReset">
+              Reset to Default
+            </button>
+          </div>
+          <div id="adminList" class="space-y-3 overflow-y-auto max-h-[260px] pr-1 mb-5">
+            <!-- Admin list items injected dynamically -->
+          </div>
+
+          <!-- Export JSON / npoint.io Sync Section -->
+          <div class="bg-[#131926] border border-[#1E293B] rounded-xl p-4 mt-auto">
+            <div class="flex items-center justify-between mb-2">
+              <h4 class="text-sm font-semibold text-white" data-i18n="npointTitle">Export JSON / npoint.io Sync</h4>
+              <button
+                type="button"
+                id="copyJsonBtn"
+                class="px-3 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-400 text-xs font-semibold border border-emerald-500/30 transition-colors"
+                data-i18n="btnCopyJson"
+              >
+                Copy JSON
+              </button>
+            </div>
+            <textarea
+              id="jsonExportArea"
+              rows="4"
+              readonly
+              class="w-full bg-[#0A0E17] border border-[#1E293B] rounded-xl p-2.5 text-[11px] font-mono text-slate-300 focus:outline-none mb-3 resize-none"
+            ></textarea>
+            <div>
+              <label class="block text-xs font-medium text-slate-400 mb-1" data-i18n="labelNpointUrl">npoint.io API URL (Optional)</label>
+              <div class="flex gap-2">
+                <input
+                  type="url"
+                  id="npointUrlInput"
+                  placeholder="https://api.npoint.io/..."
+                  class="flex-1 bg-[#0A0E17] border border-[#1E293B] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-sky-500"
+                />
+                <button
+                  type="button"
+                  id="saveNpointBtn"
+                  class="px-3.5 py-2 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 text-sky-400 text-xs font-semibold border border-sky-500/30 transition-colors"
+                  data-i18n="btnSyncNpoint"
+                >
+                  Save URL
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl bg-[#131926] border border-emerald-500/40 text-emerald-400 text-sm font-medium shadow-xl">
+    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+    </svg>
+    <span id="toastMsg">Saved successfully</span>
+  </div>
+
+  <script>
+    // ==========================================
+    // 1. 8-Language Dictionary
+    // ==========================================
+    const i18n = {
+      'zh-CN': {
+        brandSubtitle: '全球交易开户门户',
+        heroBadge: '官方合作伙伴 & VIP 返佣通道',
+        heroTitle: '全球顶级券商与',
+        heroTitleHighlight: '数字资产交易所',
+        heroSubtitle: '通过我们的官方机构认证链接开设交易账户，尊享超低点差、专属手续费返佣及优先客户支持。',
+        trust1: '合规监管认证',
+        trust2: '极速自动返佣',
+        trust3: '零额外费用',
+        sectionTitle: '受监管券商列表',
+        tabAll: '全部平台',
+        tabForex: '外汇 / 差价合约',
+        tabCrypto: '加密货币交易所',
+        openAccount: '立即开户',
+        noPlatforms: '该分类下暂无平台。',
+        footerRights: '保留所有权利。',
+        footerRisk: '交易存在较高风险，请理性投资。',
+        adminTitle: '管理员链接管理',
+        adminAddTitle: '添加新平台',
+        adminEditTitle: '编辑平台',
+        labelName: '平台名称',
+        labelCategory: '平台分类',
+        labelTag: '亮点 / 返佣标签',
+        labelUrl: '开户链接 (URL)',
+        labelDesc: '简短描述',
+        labelLogo: '平台 Logo (上传图片或填写链接)',
+        btnUploadLogo: '上传图片文件',
+        btnSave: '保存平台',
+        btnCancel: '取消',
+        adminListTitle: '已配置平台列表',
+        btnReset: '恢复默认数据',
+        btnEdit: '编辑',
+        btnDelete: '删除',
+        npointTitle: '导出 JSON / npoint.io 同步',
+        btnCopyJson: '一键复制 JSON',
+        labelNpointUrl: 'npoint.io API 链接 (可选)',
+        btnSyncNpoint: '保存链接',
+        toastCopied: '已复制 JSON！',
+        toastNpointSaved: 'npoint.io 链接已保存！',
+        toastSaved: '保存成功！',
+        toastDeleted: '已删除平台。',
+        toastReset: '已恢复默认平台列表。',
+        badgeForex: '外汇 / CFD',
+        badgeCrypto: '加密货币',
+        pwdTitle: '管理员身份验证',
+        pwdPlaceholder: '请输入管理员密码',
+        pwdSubmit: '解锁进入',
+        pwdError: '密码错误，请重试。'
+      },
+      'zh-TW': {
+        brandSubtitle: '全球交易開戶門戶',
+        heroBadge: '官方合作夥伴 & VIP 返佣通道',
+        heroTitle: '全球頂級券商與',
+        heroTitleHighlight: '數字資產交易所',
+        heroSubtitle: '通過我們的官方機構認證連結開設交易賬戶，尊享超低點差、專屬手續費返佣及優先客戶支持。',
+        trust1: '合規監管認證',
+        trust2: '極速自動返佣',
+        trust3: '零額外費用',
+        sectionTitle: '受監管券商列表',
+        tabAll: '全部平台',
+        tabForex: '外匯 / 差價合約',
+        tabCrypto: '加密貨幣交易所',
+        openAccount: '立即開戶',
+        noPlatforms: '該分類下暫無平台。',
+        footerRights: '保留所有權利。',
+        footerRisk: '交易存在較高風險，請理性投資。',
+        adminTitle: '管理員連結管理',
+        adminAddTitle: '添加新平台',
+        adminEditTitle: '編輯平台',
+        labelName: '平台名稱',
+        labelCategory: '平台分類',
+        labelTag: '亮點 / 返佣標籤',
+        labelUrl: '開戶連結 (URL)',
+        labelDesc: '簡短描述',
+        labelLogo: '平台 Logo (上傳圖片或填寫連結)',
+        btnUploadLogo: '上傳圖片文件',
+        btnSave: '保存平台',
+        btnCancel: '取消',
+        adminListTitle: '已配置平台列表',
+        btnReset: '恢復默認數據',
+        btnEdit: '編輯',
+        btnDelete: '刪除',
+        npointTitle: '導出 JSON / npoint.io 同步',
+        btnCopyJson: '一鍵複製 JSON',
+        labelNpointUrl: 'npoint.io API 連結 (可選)',
+        btnSyncNpoint: '保存連結',
+        toastCopied: '已複製 JSON！',
+        toastNpointSaved: 'npoint.io 連結已保存！',
+        toastSaved: '保存成功！',
+        toastDeleted: '已刪除平台。',
+        toastReset: '已恢復默認平台列表。',
+        badgeForex: '外匯 / CFD',
+        badgeCrypto: '加密貨幣',
+        pwdTitle: '管理員身份驗證',
+        pwdPlaceholder: '請輸入管理員密碼',
+        pwdSubmit: '解鎖進入',
+        pwdError: '密碼錯誤，請重試。'
+      },
+      'en': {
+        brandSubtitle: 'Global Trading Portal',
+        heroBadge: 'Official Partner & VIP Rebate Channels',
+        heroTitle: 'Global Top-Tier Brokers &',
+        heroTitleHighlight: 'Exchanges',
+        heroSubtitle: 'Open your trading account through our verified institutional links to enjoy ultra-low spreads, exclusive fee rebates, and priority support.',
+        trust1: 'Regulated & Verified',
+        trust2: 'Instant Rebates',
+        trust3: 'Zero Extra Fees',
+        sectionTitle: 'Regulated Brokers',
+        tabAll: 'All Platforms',
+        tabForex: 'Forex / CFD',
+        tabCrypto: 'Crypto Exchanges',
+        openAccount: 'Open Account',
+        noPlatforms: 'No platforms found in this category.',
+        footerRights: 'All rights reserved.',
+        footerRisk: 'Trading involves significant risk. Please trade responsibly.',
+        adminTitle: 'Admin Link Manager',
+        adminAddTitle: 'Add New Platform',
+        adminEditTitle: 'Edit Platform',
+        labelName: 'Platform Name',
+        labelCategory: 'Category',
+        labelTag: 'Highlight / Rebate Tag',
+        labelUrl: 'Account Opening Link (URL)',
+        labelDesc: 'Short Description',
+        labelLogo: 'Logo Image (Upload or URL)',
+        btnUploadLogo: 'Upload Image File',
+        btnSave: 'Save Platform',
+        btnCancel: 'Cancel',
+        adminListTitle: 'Configured Platforms',
+        btnReset: 'Reset to Default',
+        btnEdit: 'Edit',
+        btnDelete: 'Delete',
+        npointTitle: 'Export JSON / npoint.io Sync',
+        btnCopyJson: 'Copy JSON',
+        labelNpointUrl: 'npoint.io API URL (Optional)',
+        btnSyncNpoint: 'Save URL',
+        toastCopied: 'Copied JSON!',
+        toastNpointSaved: 'npoint.io URL saved!',
+        toastSaved: 'Saved successfully!',
+        toastDeleted: 'Platform deleted.',
+        toastReset: 'Reset to default platforms.',
+        badgeForex: 'Forex / CFD',
+        badgeCrypto: 'Crypto',
+        pwdTitle: 'Admin Verification',
+        pwdPlaceholder: 'Enter admin password',
+        pwdSubmit: 'Unlock',
+        pwdError: 'Incorrect password. Please try again.'
+      },
+      'ja': {
+        brandSubtitle: 'グローバル口座開設ポータル',
+        heroBadge: '公式パートナー & VIPリベート特典',
+        heroTitle: '世界トップクラスのブローカー＆',
+        heroTitleHighlight: '暗号資産取引所',
+        heroSubtitle: '公式パートナーリンクから口座を開設して、極狭スプレッド、限定手数料キャッシュバック、優先サポートをご利用ください。',
+        trust1: '金融ライセンス認証済',
+        trust2: '即時キャッシュバック',
+        trust3: '追加手数料ゼロ',
+        sectionTitle: '規制認可ブローカー一覧',
+        tabAll: 'すべて',
+        tabForex: 'FX / CFD',
+        tabCrypto: '暗号資産取引所',
+        openAccount: '口座を開設する',
+        noPlatforms: 'このカテゴリにはプラットフォームがありません。',
+        footerRights: 'All rights reserved.',
+        footerRisk: '取引にはリスクが伴います。余裕資金でお取引ください。',
+        adminTitle: '管理者リンク設定',
+        adminAddTitle: '新規プラットフォーム追加',
+        adminEditTitle: 'プラットフォーム編集',
+        labelName: 'プラットフォーム名',
+        labelCategory: 'カテゴリ',
+        labelTag: '特典 / リベートタグ',
+        labelUrl: '口座開設リンク (URL)',
+        labelDesc: '簡単な説明',
+        labelLogo: 'ロゴ画像 (アップロードまたはURL)',
+        btnUploadLogo: '画像ファイルをアップロード',
+        btnSave: '保存する',
+        btnCancel: 'キャンセル',
+        adminListTitle: '登録済みプラットフォーム',
+        btnReset: '初期設定に戻す',
+        btnEdit: '編集',
+        btnDelete: '削除',
+        npointTitle: 'JSONエクスポート / npoint.io 同期',
+        btnCopyJson: 'JSONをコピー',
+        labelNpointUrl: 'npoint.io API URL (任意)',
+        btnSyncNpoint: 'URLを保存',
+        toastCopied: 'JSONをコピーしました！',
+        toastNpointSaved: 'npoint.io URLを保存しました！',
+        toastSaved: '保存しました！',
+        toastDeleted: '削除しました。',
+        toastReset: '初期データにリセットしました。',
+        badgeForex: 'FX / CFD',
+        badgeCrypto: '暗号資産',
+        pwdTitle: '管理者認証',
+        pwdPlaceholder: '管理者パスワードを入力',
+        pwdSubmit: 'ロック解除',
+        pwdError: 'パスワードが正しくありません。'
+      },
+      'ko': {
+        brandSubtitle: '글로벌 계좌 개설 포털',
+        heroBadge: '공식 파트너 & VIP 리베이트 채널',
+        heroTitle: '글로벌 최상위 브로커 및',
+        heroTitleHighlight: '암호화폐 거래소',
+        heroSubtitle: '공식 인증 파트너 링크를 통해 계좌를 개설하고 초저 스프레드, 독점 수수료 페이백 및 우선 지원 혜택을 누리세요.',
+        trust1: '규제 기관 인증 완료',
+        trust2: '즉시 리베이트 지급',
+        trust3: '추가 수수료 없음',
+        sectionTitle: '규제 브로커 목록',
+        tabAll: '전체 플랫폼',
+        tabForex: '외환 / CFD',
+        tabCrypto: '암호화폐 거래소',
+        openAccount: '계좌 개설하기',
+        noPlatforms: '해당 카테고리에 플랫폼이 없습니다.',
+        footerRights: 'All rights reserved.',
+        footerRisk: '거래에는 높은 위험이 따릅니다. 신중하게 투자하시기 바랍니다.',
+        adminTitle: '관리자 링크 관리',
+        adminAddTitle: '새 플랫폼 추가',
+        adminEditTitle: '플랫폼 수정',
+        labelName: '플랫폼 이름',
+        labelCategory: '카테고리',
+        labelTag: '혜택 / 리베이트 태그',
+        labelUrl: '계좌 개설 링크 (URL)',
+        labelDesc: '간단한 설명',
+        labelLogo: '로고 이미지 (업로드 또는 URL)',
+        btnUploadLogo: '이미지 파일 업로드',
+        btnSave: '저장하기',
+        btnCancel: '취소',
+        adminListTitle: '등록된 플랫폼 목록',
+        btnReset: '기본값으로 초기화',
+        btnEdit: '수정',
+        btnDelete: '삭제',
+        npointTitle: 'JSON 내보내기 / npoint.io 동기화',
+        btnCopyJson: 'JSON 복사',
+        labelNpointUrl: 'npoint.io API URL (선택 사항)',
+        btnSyncNpoint: 'URL 저장',
+        toastCopied: 'JSON이 복사되었습니다!',
+        toastNpointSaved: 'npoint.io URL이 저장되었습니다!',
+        toastSaved: '성공적으로 저장되었습니다!',
+        toastDeleted: '플랫폼이 삭제되었습니다.',
+        toastReset: '기본 플랫폼 목록으로 초기화되었습니다.',
+        badgeForex: '외환 / CFD',
+        badgeCrypto: '암호화폐',
+        pwdTitle: '관리자 인증',
+        pwdPlaceholder: '관리자 비밀번호 입력',
+        pwdSubmit: '잠금 해제',
+        pwdError: '비밀번호가 올바르지 않습니다.'
+      },
+      'id': {
+        brandSubtitle: 'Portal Pembukaan Akun Global',
+        heroBadge: 'Mitra Resmi & Saluran Rebate VIP',
+        heroTitle: 'Broker & Bursa Kripto',
+        heroTitleHighlight: 'Terbaik Dunia',
+        heroSubtitle: 'Buka akun trading Anda melalui tautan institusional resmi kami untuk menikmati spread ultra-rendah, rebate biaya eksklusif, dan dukungan prioritas.',
+        trust1: 'Teregulasi & Terverifikasi',
+        trust2: 'Rebate Instan',
+        trust3: 'Tanpa Biaya Tambahan',
+        sectionTitle: 'Daftar Broker Teregulasi',
+        tabAll: 'Semua Platform',
+        tabForex: 'Forex / CFD',
+        tabCrypto: 'Bursa Kripto',
+        openAccount: 'Buka Akun',
+        noPlatforms: 'Tidak ada platform di kategori ini.',
+        footerRights: 'Hak cipta dilindungi.',
+        footerRisk: 'Trading melibatkan risiko tinggi. Harap berinvestasi dengan bijak.',
+        adminTitle: 'Manajer Tautan Admin',
+        adminAddTitle: 'Tambah Platform Baru',
+        adminEditTitle: 'Edit Platform',
+        labelName: 'Nama Platform',
+        labelCategory: 'Kategori',
+        labelTag: 'Tag Sorotan / Rebate',
+        labelUrl: 'Tautan Pembukaan Akun (URL)',
+        labelDesc: 'Deskripsi Singkat',
+        labelLogo: 'Gambar Logo (Unggah atau URL)',
+        btnUploadLogo: 'Unggah File Gambar',
+        btnSave: 'Simpan Platform',
+        btnCancel: 'Batal',
+        adminListTitle: 'Platform Terkonfigurasi',
+        btnReset: 'Reset ke Default',
+        btnEdit: 'Edit',
+        btnDelete: 'Hapus',
+        npointTitle: 'Ekspor JSON / Sinkronisasi npoint.io',
+        btnCopyJson: 'Salin JSON',
+        labelNpointUrl: 'URL API npoint.io (Opsional)',
+        btnSyncNpoint: 'Simpan URL',
+        toastCopied: 'JSON berhasil disalin!',
+        toastNpointSaved: 'URL npoint.io disimpan!',
+        toastSaved: 'Berhasil disimpan!',
+        toastDeleted: 'Platform dihapus.',
+        toastReset: 'Direset ke daftar default.',
+        badgeForex: 'Forex / CFD',
+        badgeCrypto: 'Kripto',
+        pwdTitle: 'Verifikasi Admin',
+        pwdPlaceholder: 'Masukkan kata sandi admin',
+        pwdSubmit: 'Buka Kunci',
+        pwdError: 'Kata sandi salah. Silakan coba lagi.'
+      },
+      'th': {
+        brandSubtitle: 'พอร์ทัลเปิดบัญชีเทรดระดับโลก',
+        heroBadge: 'พันธมิตรอย่างเป็นทางการ & ช่องทางรับรีเบต VIP',
+        heroTitle: 'โบรกเกอร์และกระดานเทรด',
+        heroTitleHighlight: 'ชั้นนำระดับโลก',
+        heroSubtitle: 'เปิดบัญชีเทรดผ่านลิงก์พันธมิตรที่ได้รับการรับรองของเรา เพื่อรับสเปรดต่ำพิเศษ รีเบตค่าธรรมเนียม และบริการซัพพอร์ตระดับ VIP',
+        trust1: 'มีใบอนุญาตถูกต้อง',
+        trust2: 'รับรีเบตทันที',
+        trust3: 'ไม่มีค่าธรรมเนียมแอบแฝง',
+        sectionTitle: 'รายชื่อโบรกเกอร์ที่อยู่ภายใต้การกำกับดูแล',
+        tabAll: 'แพลตฟอร์มทั้งหมด',
+        tabForex: 'ฟอเร็กซ์ / CFD',
+        tabCrypto: 'กระดานเทรดคริปโต',
+        openAccount: 'เปิดบัญชีทันที',
+        noPlatforms: 'ไม่พบแพลตฟอร์มในหมวดหมู่นี้',
+        footerRights: 'สงวนลิขสิทธิ์',
+        footerRisk: 'การลงทุนมีความเสี่ยงสูง โปรดใช้วิจารณญาณในการลงทุน',
+        adminTitle: 'จัดการลิงก์สำหรับผู้ดูแลระบบ',
+        adminAddTitle: 'เพิ่มแพลตฟอร์มใหม่',
+        adminEditTitle: 'แก้ไขแพลตฟอร์ม',
+        labelName: 'ชื่อแพลตฟอร์ม',
+        labelCategory: 'หมวดหมู่',
+        labelTag: 'แท็กจุดเด่น / รีเบต',
+        labelUrl: 'ลิงก์เปิดบัญชี (URL)',
+        labelDesc: 'คำอธิบายสั้นๆ',
+        labelLogo: 'รูปโลโก้ (อัปโหลดหรือใส่ URL)',
+        btnUploadLogo: 'อัปโหลดไฟล์รูปภาพ',
+        btnSave: 'บันทึกแพลตฟอร์ม',
+        btnCancel: 'ยกเลิก',
+        adminListTitle: 'แพลตฟอร์มที่ตั้งค่าไว้',
+        btnReset: 'รีเซ็ตเป็นค่าเริ่มต้น',
+        btnEdit: 'แก้ไข',
+        btnDelete: 'ลบ',
+        npointTitle: 'ส่งออก JSON / ซิงค์ npoint.io',
+        btnCopyJson: 'คัดลอก JSON',
+        labelNpointUrl: 'npoint.io API URL (ไม่บังคับ)',
+        btnSyncNpoint: 'บันทึก URL',
+        toastCopied: 'คัดลอก JSON แล้ว!',
+        toastNpointSaved: 'บันทึก URL ของ npoint.io แล้ว!',
+        toastSaved: 'บันทึกสำเร็จ!',
+        toastDeleted: 'ลบแพลตฟอร์มแล้ว',
+        toastReset: 'รีเซ็ตเป็นรายการเริ่มต้นแล้ว',
+        badgeForex: 'Forex / CFD',
+        badgeCrypto: 'คริปโต',
+        pwdTitle: 'ยืนยันตัวตนผู้ดูแลระบบ',
+        pwdPlaceholder: 'กรอกรหัสผ่านผู้ดูแลระบบ',
+        pwdSubmit: 'ปลดล็อก',
+        pwdError: 'รหัสผ่านไม่ถูกต้อง โปรดลองอีกครั้ง'
+      },
+      'vi': {
+        brandSubtitle: 'Cổng Mở Tài Khoản Toàn Cầu',
+        heroBadge: 'Đối Tác Chính Thức & Kênh Hoàn Phí VIP',
+        heroTitle: 'Sàn Giao Dịch & Nhà Môi Giới',
+        heroTitleHighlight: 'Hàng Đầu Thế Giới',
+        heroSubtitle: 'Mở tài khoản giao dịch qua liên kết đối tác chính thức của chúng tôi để hưởng mức chênh lệch cực thấp, hoàn phí độc quyền và hỗ trợ ưu tiên.',
+        trust1: 'Được Cấp Phép & Xác Minh',
+        trust2: 'Hoàn Phí Tức Thì',
+        trust3: 'Không Phí Phát Sinh',
+        sectionTitle: 'Danh Sách Sàn Giao Dịch Uy Tín',
+        tabAll: 'Tất Cả Nền Tảng',
+        tabForex: 'Forex / CFD',
+        tabCrypto: 'Sàn Tiền Mã Hóa',
+        openAccount: 'Mở Tài Khoản',
+        noPlatforms: 'Không tìm thấy nền tảng nào trong danh mục này.',
+        footerRights: 'Bảo lưu mọi quyền.',
+        footerRisk: 'Giao dịch tiềm ẩn rủi ro cao. Vui lòng đầu tư có trách nhiệm.',
+        adminTitle: 'Quản Lý Liên Kết Admin',
+        adminAddTitle: 'Thêm Nền Tảng Mới',
+        adminEditTitle: 'Chỉnh Sửa Nền Tảng',
+        labelName: 'Tên Nền Tảng',
+        labelCategory: 'Danh Mục',
+        labelTag: 'Thẻ Nổi Bật / Hoàn Phí',
+        labelUrl: 'Liên Kết Mở Tài Khoản (URL)',
+        labelDesc: 'Mô Tả Ngắn',
+        labelLogo: 'Hình Ảnh Logo (Tải lên hoặc URL)',
+        btnUploadLogo: 'Tải Lên Tệp Ảnh',
+        btnSave: 'Lưu Nền Tảng',
+        btnCancel: 'Hủy',
+        adminListTitle: 'Các Nền Tảng Đã Cấu Hình',
+        btnReset: 'Khôi Phục Mặc Định',
+        btnEdit: 'Sửa',
+        btnDelete: 'Xóa',
+        npointTitle: 'Xuất JSON / Đồng bộ npoint.io',
+        btnCopyJson: 'Sao Chép JSON',
+        labelNpointUrl: 'npoint.io API URL (Tùy chọn)',
+        btnSyncNpoint: 'Lưu URL',
+        toastCopied: 'Đã sao chép JSON!',
+        toastNpointSaved: 'Đã lưu URL npoint.io!',
+        toastSaved: 'Lưu thành công!',
+        toastDeleted: 'Đã xóa nền tảng.',
+        toastReset: 'Đã khôi phục danh sách mặc định.',
+        badgeForex: 'Forex / CFD',
+        badgeCrypto: 'Tiền Mã Hóa',
+        pwdTitle: 'Xác Minh Quản Trị Viên',
+        pwdPlaceholder: 'Nhập mật khẩu quản trị',
+        pwdSubmit: 'Mở Khóa',
+        pwdError: 'Mật khẩu không đúng. Vui lòng thử lại.'
+      }
+    };
+
+    // ==========================================
+    // 2. Default Brokers & Exchanges Data
+    // ==========================================
+    const makeSvgLogo = (text, bg1, bg2) => {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${bg1}"/><stop offset="100%" stop-color="${bg2}"/></linearGradient></defs><rect width="80" height="80" rx="18" fill="url(#g)"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="800" font-size="24">${text}</text></svg>`;
+      return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+    };
+
+    const defaultBrokers = [
+      {
+        id: 'binance',
+        name: 'Binance',
+        category: 'crypto',
+        tag: '20% Fee Rebate',
+        desc: 'World’s largest cryptocurrency exchange by trading volume with deep liquidity and 350+ listed assets.',
+        url: 'https://www.binance.com',
+        logo: makeSvgLogo('BN', '#F0B90B', '#D97706')
+      },
+      {
+        id: 'okx',
+        name: 'OKX',
+        category: 'crypto',
+        tag: '20% VIP Rebate',
+        desc: 'Leading Web3 & crypto derivatives exchange offering unified accounts, copy trading, and institutional security.',
+        url: 'https://www.okx.com',
+        logo: makeSvgLogo('OKX', '#0EA5E9', '#2563EB')
+      },
+      {
+        id: 'bybit',
+        name: 'Bybit',
+        category: 'crypto',
+        tag: 'Up to $30,000 Bonus',
+        desc: 'High-speed matching engine built for perpetual futures, spot trading, and automated copy trading.',
+        url: 'https://www.bybit.com',
+        logo: makeSvgLogo('BB', '#F59E0B', '#EA580C')
+      },
+      {
+        id: 'exness',
+        name: 'Exness',
+        category: 'forex',
+        tag: 'Zero Spread / Instant',
+        desc: 'Multi-regulated global forex & CFD broker featuring instant withdrawals and ultra-tight raw spreads.',
+        url: 'https://www.exness.com',
+        logo: makeSvgLogo('EX', '#EAB308', '#CA8A04')
+      },
+      {
+        id: 'icmarkets',
+        name: 'IC Markets',
+        category: 'forex',
+        tag: '0.0 Pip Raw Spread',
+        desc: 'True ECN forex broker preferred by algorithmic traders and scalpers with Equinix NY4 servers.',
+        url: 'https://www.icmarkets.com',
+        logo: makeSvgLogo('IC', '#10B981', '#059669')
+      },
+      {
+        id: 'pepperstone',
+        name: 'Pepperstone',
+        category: 'forex',
+        tag: 'ASIC & FCA Regulated',
+        desc: 'Award-winning CFD broker supporting MT4, MT5, cTrader, and TradingView integration.',
+        url: 'https://www.pepperstone.com',
+        logo: makeSvgLogo('PS', '#EF4444', '#B91C1C')
+      }
+    ];
+
+    // ==========================================
+    // 3. State Management
+    // ==========================================
+    const STORAGE_KEY = 'tgm_alliance_brokers_v1';
+    const LANG_KEY = 'tgm_alliance_lang_v1';
+    const NPOINT_KEY = 'tgm_alliance_npoint_url_v1';
+
+    let brokers = [];
+    let currentFilter = 'all';
+    let currentLang = localStorage.getItem(LANG_KEY) || 'zh-CN';
+    let uploadedLogoBase64 = '';
+
+    async function loadBrokers() {
+      const npointUrl = localStorage.getItem(NPOINT_KEY);
+      if (npointUrl) {
+        try {
+          const res = await fetch(npointUrl);
+          if (res.ok) {
+            const data = await res.json();
+            if (Array.isArray(data) && data.length > 0) {
+              brokers = data;
+              saveBrokers();
+              return;
+            }
+          }
+        } catch (e) {
+          // Fallback to localStorage if offline or invalid
+        }
+      }
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        brokers = saved ? JSON.parse(saved) : [...defaultBrokers];
+      } catch (e) {
+        brokers = [...defaultBrokers];
+      }
+    }
+
+    function saveBrokers() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(brokers));
+    }
+
+    // ==========================================
+    // 4. Translation & Rendering
+    // ==========================================
+    function applyLanguage(lang) {
+      currentLang = lang;
+      localStorage.setItem(LANG_KEY, lang);
+      document.getElementById('langSelector').value = lang;
+      document.documentElement.lang = lang;
+
+      const dict = i18n[lang] || i18n['en'];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) {
+          el.textContent = dict[key];
+        }
+      });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (dict[key]) {
+          el.setAttribute('placeholder', dict[key]);
+        }
+      });
+
+      renderCards();
+      renderAdminList();
+    }
+
+    function renderCards() {
+      const grid = document.getElementById('cardsGrid');
+      const emptyState = document.getElementById('emptyState');
+      const dict = i18n[currentLang] || i18n['en'];
+
+      const filtered = currentFilter === 'all'
+        ? brokers
+        : brokers.filter(b => b.category === currentFilter);
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      grid.innerHTML = filtered.map(b => {
+        const isCrypto = b.category === 'crypto';
+        const badgeText = isCrypto ? dict.badgeCrypto : dict.badgeForex;
+        const badgeClass = isCrypto
+          ? 'bg-sky-500/10 text-sky-400 border-sky-500/20'
+          : 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20';
+
+        return `
+          <div class="glass-card rounded-2xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-4 mb-5">
+                <div class="flex items-center gap-4">
+                  <img
+                    src="${b.logo || makeSvgLogo(b.name.slice(0,2).toUpperCase(), '#0EA5E9', '#10B981')}"
+                    alt="${b.name}"
+                    onerror="this.src='https://placehold.co/80x80/131926/38BDF8?text=${encodeURIComponent(b.name.slice(0,2))}'"
+                    class="w-14 h-14 rounded-xl object-cover border border-[#1E293B] bg-[#0A0E17] shrink-0"
+                  />
+                  <div>
+                    <h3 class="text-lg font-bold text-white leading-snug">${b.name}</h3>
+                    <span class="inline-block mt-1 px-2.5 py-0.5 text-[11px] font-semibold rounded-full border ${badgeClass}">
+                      ${badgeText}
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mb-4">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-gradient-to-r from-sky-500/15 to-emerald-500/15 border border-sky-500/25 text-sky-300 text-xs font-semibold">
+                  <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                  </svg>
+                  ${b.tag}
+                </span>
+              </div>
+
+              <p class="text-slate-400 text-sm leading-relaxed mb-6 line-clamp-3">
+                ${b.desc}
+              </p>
+            </div>
+
+            <a
+              href="${b.url}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-gradient-to-r from-sky-500 to-emerald-500 hover:opacity-90 text-white font-semibold text-sm transition-all shadow-lg shadow-sky-500/20"
+            >
+              <span>${dict.openAccount}</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </a>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==========================================
+    // 5. Admin Modal & CRUD Logic
+    // ==========================================
+    const passwordModal = document.getElementById('passwordModal');
+    const passwordForm = document.getElementById('passwordForm');
+    const adminModal = document.getElementById('adminModal');
+    const brokerForm = document.getElementById('brokerForm');
+
+    function openPasswordModal() {
+      document.getElementById('adminPwdInput').value = '';
+      document.getElementById('pwdError').classList.add('hidden');
+      passwordModal.classList.remove('hidden');
+      passwordModal.classList.add('flex');
+      setTimeout(() => document.getElementById('adminPwdInput').focus(), 50);
+    }
+
+    function closePasswordModal() {
+      passwordModal.classList.add('hidden');
+      passwordModal.classList.remove('flex');
+    }
+
+    function openAdminModal() {
+      adminModal.classList.remove('hidden');
+      adminModal.classList.add('flex');
+      document.getElementById('npointUrlInput').value = localStorage.getItem(NPOINT_KEY) || '';
+      renderAdminList();
+    }
+
+    function closeAdminModal() {
+      adminModal.classList.add('hidden');
+      adminModal.classList.remove('flex');
+      resetForm();
+    }
+
+    function resetForm() {
+      brokerForm.reset();
+      document.getElementById('editId').value = '';
+      uploadedLogoBase64 = '';
+      document.getElementById('logoPreviewBox').innerHTML = '<span class="text-xs text-slate-500">Logo</span>';
+      document.getElementById('cancelEditBtn').classList.add('hidden');
+      const dict = i18n[currentLang] || i18n['en'];
+      document.getElementById('formHeading').textContent = dict.adminAddTitle;
+    }
+
+    function renderAdminList() {
+      const list = document.getElementById('adminList');
+      const dict = i18n[currentLang] || i18n['en'];
+      const jsonArea = document.getElementById('jsonExportArea');
+      if (jsonArea) {
+        jsonArea.value = JSON.stringify(brokers, null, 2);
+      }
+
+      list.innerHTML = brokers.map(b => `
+        <div class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-[#131926] border border-[#1E293B]">
+          <div class="flex items-center gap-3 min-w-0">
+            <img src="${b.logo}" alt="${b.name}" class="w-10 h-10 rounded-lg object-cover border border-[#1E293B] shrink-0" />
+            <div class="min-w-0">
+              <div class="text-sm font-semibold text-white truncate">${b.name}</div>
+              <div class="text-xs text-slate-400 truncate">${b.tag} • ${b.category.toUpperCase()}</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button onclick="editBroker('${b.id}')" class="px-3 py-1.5 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 text-sky-400 text-xs font-medium transition-colors">
+              ${dict.btnEdit}
+            </button>
+            <button onclick="deleteBroker('${b.id}')" class="px-3 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-400 text-xs font-medium transition-colors">
+              ${dict.btnDelete}
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    window.editBroker = function(id) {
+      const b = brokers.find(item => item.id === id);
+      if (!b) return;
+      const dict = i18n[currentLang] || i18n['en'];
+
+      document.getElementById('editId').value = b.id;
+      document.getElementById('inputName').value = b.name;
+      document.getElementById('inputCategory').value = b.category;
+      document.getElementById('inputTag').value = b.tag;
+      document.getElementById('inputUrl').value = b.url;
+      document.getElementById('inputDesc').value = b.desc;
+      document.getElementById('inputLogoUrl').value = b.logo.startsWith('data:image') ? '' : b.logo;
+      uploadedLogoBase64 = b.logo.startsWith('data:image') ? b.logo : '';
+
+      document.getElementById('logoPreviewBox').innerHTML = `<img src="${b.logo}" class="w-full h-full object-cover" />`;
+      document.getElementById('cancelEditBtn').classList.remove('hidden');
+      document.getElementById('formHeading').textContent = dict.adminEditTitle;
+    };
+
+    window.deleteBroker = function(id) {
+      brokers = brokers.filter(b => b.id !== id);
+      saveBrokers();
+      renderCards();
+      renderAdminList();
+      showToast((i18n[currentLang] || i18n['en']).toastDeleted);
+    };
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2600);
+    }
+
+    // ==========================================
+    // 6. Event Listeners
+    // ==========================================
+    document.getElementById('mainLogo').addEventListener('dblclick', openPasswordModal);
+    document.getElementById('closePwdBtn').addEventListener('click', closePasswordModal);
+    document.getElementById('cancelPwdBtn').addEventListener('click', closePasswordModal);
+
+    passwordForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const pwd = document.getElementById('adminPwdInput').value;
+      if (pwd === 'Pipsora888') {
+        closePasswordModal();
+        openAdminModal();
+      } else {
+        document.getElementById('pwdError').classList.remove('hidden');
+      }
+    });
+
+    document.getElementById('closeAdminBtn').addEventListener('click', closeAdminModal);
+    document.getElementById('cancelEditBtn').addEventListener('click', resetForm);
+
+    document.getElementById('langSelector').addEventListener('change', (e) => {
+      applyLanguage(e.target.value);
+    });
+
+    // Category Filter Tabs
+    document.querySelectorAll('.filter-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        currentFilter = tab.getAttribute('data-filter');
+        document.querySelectorAll('.filter-tab').forEach(t => {
+          t.classList.remove('bg-gradient-to-r', 'from-sky-500', 'to-emerald-500', 'text-white', 'shadow-md');
+          t.classList.add('text-slate-400', 'hover:text-white');
+        });
+        tab.classList.add('bg-gradient-to-r', 'from-sky-500', 'to-emerald-500', 'text-white', 'shadow-md');
+        tab.classList.remove('text-slate-400', 'hover:text-white');
+        renderCards();
+      });
+    });
+
+    // Logo File Upload -> Base64
+    document.getElementById('inputLogoFile').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        uploadedLogoBase64 = ev.target.result;
+        document.getElementById('logoPreviewBox').innerHTML = `<img src="${uploadedLogoBase64}" class="w-full h-full object-cover" />`;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // Form Submit (Add or Update)
+    brokerForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const editId = document.getElementById('editId').value;
+      const name = document.getElementById('inputName').value.trim();
+      const category = document.getElementById('inputCategory').value;
+      const tag = document.getElementById('inputTag').value.trim();
+      const url = document.getElementById('inputUrl').value.trim();
+      const desc = document.getElementById('inputDesc').value.trim();
+      const logoUrlInput = document.getElementById('inputLogoUrl').value.trim();
+
+      const finalLogo = uploadedLogoBase64 || logoUrlInput || makeSvgLogo(name.slice(0, 2).toUpperCase(), '#0EA5E9', '#10B981');
+
+      if (editId) {
+        const idx = brokers.findIndex(b => b.id === editId);
+        if (idx !== -1) {
+          brokers[idx] = { id: editId, name, category, tag, url, desc, logo: finalLogo };
+        }
+      } else {
+        brokers.unshift({
+          id: 'broker_' + Date.now(),
+          name,
+          category,
+          tag,
+          url,
+          desc,
+          logo: finalLogo
+        });
+      }
+
+      saveBrokers();
+      renderCards();
+      renderAdminList();
+      resetForm();
+      showToast((i18n[currentLang] || i18n['en']).toastSaved);
+    });
+
+    // Reset to Default
+    document.getElementById('resetDefaultBtn').addEventListener('click', () => {
+      brokers = [...defaultBrokers];
+      saveBrokers();
+      renderCards();
+      renderAdminList();
+      resetForm();
+      showToast((i18n[currentLang] || i18n['en']).toastReset);
+    });
+
+    // Copy JSON to Clipboard
+    document.getElementById('copyJsonBtn').addEventListener('click', () => {
+      const jsonArea = document.getElementById('jsonExportArea');
+      jsonArea.select();
+      jsonArea.setSelectionRange(0, 99999);
+      document.execCommand('copy');
+      showToast((i18n[currentLang] || i18n['en']).toastCopied);
+    });
+
+    // Save npoint.io URL
+    document.getElementById('saveNpointBtn').addEventListener('click', () => {
+      const url = document.getElementById('npointUrlInput').value.trim();
+      if (url) {
+        localStorage.setItem(NPOINT_KEY, url);
+      } else {
+        localStorage.removeItem(NPOINT_KEY);
+      }
+      showToast((i18n[currentLang] || i18n['en']).toastNpointSaved);
+    });
+
+    // Initialize App
+    (async function init() {
+      await loadBrokers();
+      applyLanguage(currentLang);
+    })();
+  </script>
+</body>
+</html>
